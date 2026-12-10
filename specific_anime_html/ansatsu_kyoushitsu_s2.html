@@ -4,222 +4,74 @@
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>[无戒汉化组]暗杀教室第二季</title>
-    <link rel="stylesheet" href="http://www.wujiehanhua.site/Mukai/css/base.css">
-    <link rel="icon" href="http://www.wujiehanhua.site/Mukai/favicon.ico">
-    <link rel="stylesheet" href="http://www.wujiehanhua.site/Mukai/css/index.css">
-    <style>
-        body {
-            font-family: 'Arial', sans-serif;
-            background-color: #f0f0f0;
-            margin: 0;
-            padding: 20px;
-            color: #333;
-        }
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 20px;
-            background-color: #fff;
-            border-radius: 10px;
-            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-        }
-        .video_name {
-            font-size: 1.5em;
-            font-weight: bold;
-            margin: 20px 0 10px;
-            color: #444;
-        }
-        video {
-            width: 100%;
-            height: auto;
-            border-radius: 10px;
-            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-            margin-bottom: 20px;
-            background-color: #000;
-        }
-        video:focus {
-            outline: none;
-        }
-        .loading {
-            display: none;
-            text-align: center;
-            font-size: 1.2em;
-            color: #666;
-            margin: 20px 0;
-        }
-        @media (max-width: 768px) {
-            .container {
-                padding: 10px;
-            }
-            .video_name {
-                font-size: 1.2em;
-            }
-        }
-    </style>
+    <title>[无戒汉化组] 暗杀教室 第二季</title>
+    <link rel="icon" href="../favicon.ico">
+    <link rel="stylesheet" href="../css/style.css">
 </head>
 <body>
-    <div class="container">
-        <div class="video_name">
-            <span>1</span>
-        </div>
-        <video src="http://www.wujiehanhua.site/video/[Wujie]AnsatsuKyoushitsuS2/[Wujie] Ansatsu kyoushitsu II [01][1080p][CHS].mp4" controls="controls" preload="none"></video>
-        <div class="loading">加载中...</div>
+    <nav class="mukai-nav">
+        <ul class="left-entry">
+            <li><a href="../index.html" class="entry-title">← 返回首页</a></li>
+            <li><a href="../translated_anime.html" class="entry-title">已汉化动画</a></li>
+        </ul>
+        <ul class="right-entry">
+            <li><a href="../announcement.html" class="entry-title">公告</a></li>
+            <li><button id="themeToggle" class="theme-toggle" aria-label="切换主题">🌙</button></li>
+        </ul>
+    </nav>
 
-        <div class="video_name">
-            <span>2</span>
-        </div>
-        <video src="http://www.wujiehanhua.site/video/[Wujie]AnsatsuKyoushitsuS2/[Wujie] Ansatsu kyoushitsu II [02][1080p][CHS].mp4" controls="controls" preload="none"></video>
-        <div class="loading">加载中...</div>
+    <main class="main-wrapper">
+        <div class="player-layout">
+            <div class="player-main">
+                <div class="player-header">
+                    <h1 id="animeTitle" class="player-title"></h1>
+                    <span id="currentEpBadge" class="player-ep-badge"></span>
+                </div>
+                <div class="video-box">
+                    <video id="mainVideo" controls preload="metadata"></video>
+                    <div id="videoLoading" class="video-loading">
+                        <div class="spinner"></div>
+                        <span>视频加载中...</span>
+                    </div>
+                </div>
+                <div class="player-controls-bar">
+                    <div class="control-group">
+                        <button id="prevEpBtn" class="ctrl-btn">⏮ 上一集</button>
+                        <button id="nextEpBtn" class="ctrl-btn">下一集 ⏭</button>
+                    </div>
+                    <div class="control-group">
+                        <label class="autoplay-label">
+                            <input type="checkbox" id="autoPlayNext" checked> 自动连播下一集
+                        </label>
+                        <button id="lightsBtn" class="ctrl-btn">🌙 关灯</button>
+                    </div>
+                </div>
+            </div>
 
-        <div class="video_name">
-            <span>3</span>
+            <aside class="episode-panel">
+                <div class="episode-panel-title">
+                    <span>选集列表</span>
+                    <span id="episodeCount" class="episode-count"></span>
+                </div>
+                <div id="episodeGrid" class="episode-grid"></div>
+            </aside>
         </div>
-        <video src="http://www.wujiehanhua.site/video/[Wujie]AnsatsuKyoushitsuS2/[Wujie] Ansatsu kyoushitsu II [03][1080p][CHS].mp4" controls="controls" preload="none"></video>
-        <div class="loading">加载中...</div>
+    </main>
 
-        <div class="video_name">
-            <span>4</span>
-        </div>
-        <video src="http://www.wujiehanhua.site/video/[Wujie]AnsatsuKyoushitsuS2/[Wujie] Ansatsu kyoushitsu II [04][1080p][CHS].mp4" controls="controls" preload="none"></video>
-        <div class="loading">加载中...</div>
-
-        <div class="video_name">
-            <span>5</span>
-        </div>
-        <video src="http://www.wujiehanhua.site/video/[Wujie]AnsatsuKyoushitsuS2/[Wujie] Ansatsu kyoushitsu II [05][1080p][CHS].mp4" controls="controls" preload="none"></video>
-        <div class="loading">加载中...</div>
-
-        <div class="video_name">
-            <span>6</span>
-        </div>
-        <video src="http://www.wujiehanhua.site/video/[Wujie]AnsatsuKyoushitsuS2/[Wujie] Ansatsu kyoushitsu II [06][1080p][CHS].mp4" controls="controls" preload="none"></video>
-        <div class="loading">加载中...</div>
-
-        <div class="video_name">
-            <span>7</span>
-        </div>
-        <video src="http://www.wujiehanhua.site/video/[Wujie]AnsatsuKyoushitsuS2/[Wujie] Ansatsu kyoushitsu II [07][1080p][CHS].mp4" controls="controls" preload="none"></video>
-        <div class="loading">加载中...</div>
-
-        <div class="video_name">
-            <span>8</span>
-        </div>
-        <video src="http://www.wujiehanhua.site/video/[Wujie]AnsatsuKyoushitsuS2/[Wujie] Ansatsu kyoushitsu II [08][1080p][CHS].mp4" controls="controls" preload="none"></video>
-        <div class="loading">加载中...</div>
-
-        <div class="video_name">
-            <span>9</span>
-        </div>
-        <video src="http://www.wujiehanhua.site/video/[Wujie]AnsatsuKyoushitsuS2/[Wujie] Ansatsu kyoushitsu II [09][1080p][CHS].mp4" controls="controls" preload="none"></video>
-        <div class="loading">加载中...</div>
-
-        <div class="video_name">
-            <span>10</span>
-        </div>
-        <video src="http://www.wujiehanhua.site/video/[Wujie]AnsatsuKyoushitsuS2/[Wujie] Ansatsu kyoushitsu II [10][1080p][CHS].mp4" controls="controls" preload="none"></video>
-        <div class="loading">加载中...</div>
-
-        <div class="video_name">
-            <span>11</span>
-        </div>
-        <video src="http://www.wujiehanhua.site/video/[Wujie]AnsatsuKyoushitsuS2/[Wujie] Ansatsu kyoushitsu II [11][1080p][CHS].mp4" controls="controls" preload="none"></video>
-        <div class="loading">加载中...</div>
-
-        <div class="video_name">
-            <span>12</span>
-        </div>
-        <video src="http://www.wujiehanhua.site/video/[Wujie]AnsatsuKyoushitsuS2/[Wujie] Ansatsu kyoushitsu II [12][1080p][CHS].mp4" controls="controls" preload="none"></video>
-        <div class="loading">加载中...</div>
-
-        <div class="video_name">
-            <span>13</span>
-        </div>
-        <video src="http://www.wujiehanhua.site/video/[Wujie]AnsatsuKyoushitsuS2/[Wujie] Ansatsu kyoushitsu II [13][1080p][CHS].mp4" controls="controls" preload="none"></video>
-        <div class="loading">加载中...</div>
-
-        <div class="video_name">
-            <span>14</span>
-        </div>
-        <video src="http://www.wujiehanhua.site/video/[Wujie]AnsatsuKyoushitsuS2/[Wujie] Ansatsu kyoushitsu II [14][1080p][CHS].mp4" controls="controls" preload="none"></video>
-        <div class="loading">加载中...</div>
-
-        <div class="video_name">
-            <span>15</span>
-        </div>
-        <video src="http://www.wujiehanhua.site/video/[Wujie]AnsatsuKyoushitsuS2/[Wujie] Ansatsu kyoushitsu II [15][1080p][CHS].mp4" controls="controls" preload="none"></video>
-        <div class="loading">加载中...</div>
-
-        <div class="video_name">
-            <span>16</span>
-        </div>
-        <video src="http://www.wujiehanhua.site/video/[Wujie]AnsatsuKyoushitsuS2/[Wujie] Ansatsu kyoushitsu II [16][1080p][CHS].mp4" controls="controls" preload="none"></video>
-        <div class="loading">加载中...</div>
-
-        <div class="video_name">
-            <span>17</span>
-        </div>
-        <video src="http://www.wujiehanhua.site/video/[Wujie]AnsatsuKyoushitsuS2/[Wujie] Ansatsu kyoushitsu II [17][1080p][CHS].mp4" controls="controls" preload="none"></video>
-        <div class="loading">加载中...</div>
-
-        <div class="video_name">
-            <span>18</span>
-        </div>
-        <video src="http://www.wujiehanhua.site/video/[Wujie]AnsatsuKyoushitsuS2/[Wujie] Ansatsu kyoushitsu II [18][1080p][CHS].mp4" controls="controls" preload="none"></video>
-        <div class="loading">加载中...</div>
-
-        <div class="video_name">
-            <span>19</span>
-        </div>
-        <video src="http://www.wujiehanhua.site/video/[Wujie]AnsatsuKyoushitsuS2/[Wujie] Ansatsu kyoushitsu II [19][1080p][CHS].mp4" controls="controls" preload="none"></video>
-        <div class="loading">加载中...</div>
-
-        <div class="video_name">
-            <span>20</span>
-        </div>
-        <video src="http://www.wujiehanhua.site/video/[Wujie]AnsatsuKyoushitsuS2/[Wujie] Ansatsu kyoushitsu II [20][1080p][CHS].mp4" controls="controls" preload="none"></video>
-        <div class="loading">加载中...</div>
-
-        <div class="video_name">
-            <span>21</span>
-        </div>
-        <video src="http://www.wujiehanhua.site/video/[Wujie]AnsatsuKyoushitsuS2/[Wujie] Ansatsu kyoushitsu II [21][1080p][CHS].mp4" controls="controls" preload="none"></video>
-        <div class="loading">加载中...</div>
-
-        <div class="video_name">
-            <span>22</span>
-        </div>
-        <video src="http://www.wujiehanhua.site/video/[Wujie]AnsatsuKyoushitsuS2/[Wujie] Ansatsu kyoushitsu II [22][1080p][CHS].mp4" controls="controls" preload="none"></video>
-        <div class="loading">加载中...</div>
-
-        <div class="video_name">
-            <span>23</span>
-        </div>
-        <video src="http://www.wujiehanhua.site/video/[Wujie]AnsatsuKyoushitsuS2/[Wujie] Ansatsu kyoushitsu II [23][1080p][CHS].mp4" controls="controls" preload="none"></video>
-        <div class="loading">加载中...</div>
-
-        <div class="video_name">
-            <span>24</span>
-        </div>
-        <video src="http://www.wujiehanhua.site/video/[Wujie]AnsatsuKyoushitsuS2/[Wujie] Ansatsu kyoushitsu II [24][1080p][CHS].mp4" controls="controls" preload="none"></video>
-        <div class="loading">加载中...</div>
-
-        <div class="video_name">
-            <span>25</span>
-        </div>
-        <video src="http://www.wujiehanhua.site/video/[Wujie]AnsatsuKyoushitsuS2/[Wujie] Ansatsu kyoushitsu II [25][1080p][CHS].mp4" controls="controls" preload="none"></video>
-        <div class="loading">加载中...</div>
-    </div>
-
+    <script src="../js/common.js"></script>
+    <script src="../js/player.js"></script>
     <script>
-        // 添加视频加载事件
-        document.querySelectorAll('video').forEach(video => {
-            video.addEventListener('waiting', () => {
-                video.nextElementSibling.style.display = 'block';
-            });
-            video.addEventListener('playing', () => {
-                video.nextElementSibling.style.display = 'none';
-            });
+        const episodes = Array.from({ length: 25 }, (_, i) => {
+            const num = String(i + 1).padStart(2, '0');
+            return {
+                label: num,
+                src: `https://www.wujiehanhua.site/video/[Wujie]AnsatsuKyoushitsuS2/[Wujie] Ansatsu kyoushitsu II [${num}][1080p][CHS].mp4`
+            };
+        });
+        initAnimePlayer({
+            animeId: 'ansatsu_s2',
+            title: '[无戒汉化组] 暗杀教室 第二季',
+            episodes
         });
     </script>
 </body>
