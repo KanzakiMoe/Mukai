@@ -1,6 +1,6 @@
 .well-known
 temp.html
-video/
+video
 .user.ini
 .hintrc
 scan_ani.ps1

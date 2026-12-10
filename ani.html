@@ -8,7 +8,6 @@
     <link rel="icon" href="./favicon.ico">
     <link rel="stylesheet" href="./css/style.css">
     <style>
-        /* 本地片源卡片视觉封面（无外链封面图时的渐变卡片样式） */
         .local-cover {
             position: relative;
             width: 100%;
@@ -52,7 +51,6 @@
         .ext-tag.mp4 { background: rgba(0, 174, 236, 0.88); }
         .ext-tag.mkv { background: rgba(251, 114, 153, 0.9); }
 
-        /* 筛选栏右侧统计与排序 */
         .filter-bar-wrap {
             display: flex;
             align-items: center;
@@ -82,7 +80,6 @@
             cursor: pointer;
         }
 
-        /* 弹窗播放器 */
         .modal-backdrop {
             position: fixed;
             inset: 0;
@@ -167,13 +164,13 @@
             <li><a href="./ani.html" class="entry-title active">其他新番</a></li>
         </ul>
         <div class="center-search-container">
-            <input type="search" id="searchInput" class="nav-search-input" placeholder="搜索本地新番名称...">
+            <input type="search" id="searchInput" class="nav-search-input" placeholder="搜索新番名称...">
             <div class="nav-search-button">
                 <svg width="16" height="16" viewBox="0 0 17 17" fill="none"><path fill-rule="evenodd" clip-rule="evenodd" d="M16.3451 15.2003C16.6377 15.4915 16.4752 15.772 16.1934 16.0632C16.15 16.1279 16.0958 16.1818 16.0525 16.2249C15.7707 16.473 15.4456 16.624 15.1854 16.3652L11.6848 12.8815C10.4709 13.8198 8.97529 14.3267 7.44714 14.3267C3.62134 14.3267 0.5 11.2314 0.5 7.41337C0.5 3.60616 3.6105 0.5 7.44714 0.5C11.2729 0.5 14.3943 3.59538 14.3943 7.41337C14.3943 8.98802 13.8524 10.5087 12.8661 11.7383L16.3451 15.2003ZM2.13647 7.4026C2.13647 10.3146 4.52083 12.6766 7.43624 12.6766C10.3517 12.6766 12.736 10.3146 12.736 7.4026C12.736 4.49058 10.3517 2.1286 7.43624 2.1286C4.50999 2.1286 2.13647 4.50136 2.13647 7.4026Z" fill="currentColor"></path></svg>
             </div>
         </div>
         <ul class="right-entry">
-            <li><a href="https://space.bilibili.com/472069053" target="_blank" class="entry-title">联系我们</a></li>
+            <li><a href="https://space.bilibili.com/472069053" target="_blank" rel="noopener noreferrer" class="entry-title">联系我们</a></li>
             <li><a href="./announcement.html" class="entry-title">公告</a></li>
             <li><button id="themeToggle" class="theme-toggle" aria-label="切换主题">🌙</button></li>
         </ul>
@@ -188,7 +185,7 @@
                 <a href="./index.html"><img src="./img/logo.jpeg" alt="无戒汉化组"></a>
             </div>
             <div class="site-info">
-                <h1>本地新番片库</h1>
+                <h1>新番片库</h1>
                 <p id="bannerStats">片源目录：./video/ani</p>
             </div>
         </div>
@@ -203,14 +200,14 @@
                 <button class="filter-tab" data-ext="mkv">MKV (外挂/内封字幕)</button>
             </div>
             <select id="sortSelect" class="sort-select" aria-label="排序方式">
-                <option value="default">排序：最新下载</option>
+                <option value="default">排序：最新更新</option>
                 <option value="name_asc">排序：名称 A → Z</option>
                 <option value="name_desc">排序：名称 Z → A</option>
             </select>
         </div>
 
         <div class="section-header">
-            <h2 class="section-title" id="listHeading">本地视频列表</h2>
+            <h2 class="section-title" id="listHeading">视频列表</h2>
         </div>
 
         <div class="recommended-grid" id="localAniGrid"></div>
@@ -222,7 +219,7 @@
             <div class="modal-top">
                 <div class="modal-title" id="modalTitle">正在播放</div>
                 <div class="modal-actions">
-                    <a id="openDirectLink" href="#" target="_blank" class="ctrl-btn">新标签页 / 外部打开</a>
+                    <a id="openDirectLink" href="#" target="_blank" rel="noopener noreferrer" class="ctrl-btn">新标签页 / 下载打开</a>
                     <button id="closeModalBtn" class="modal-close" aria-label="关闭">✕</button>
                 </div>
             </div>
@@ -231,16 +228,26 @@
     </div>
 
     <footer class="site-footer">
-        © 无戒汉化组官方小站 · 本地片源索引
+        © 无戒汉化组官方小站 · 仅供学习交流使用
     </footer>
 
     <script>
         window.customSearchHandled = true;
     </script>
-    <!-- 引入 scan_ani.ps1 生成的数据文件 -->
     <script src="./js/local_ani.js"></script>
     <script src="./js/common.js"></script>
     <script>
+        // HTML 特殊字符转义，防御文件名或外部输入带来的 DOM XSS
+        function escapeHTML(str) {
+            return String(str).replace(/[&<>"']/g, char => ({
+                '&': '&amp;',
+                '<': '&lt;',
+                '>': '&gt;',
+                '"': '&quot;',
+                "'": '&#39;'
+            }[char]));
+        }
+
         const rawList = Array.isArray(window.LOCAL_ANI_LIST) ? window.LOCAL_ANI_LIST : [];
         const gridEl = document.getElementById('localAniGrid');
         const headingEl = document.getElementById('listHeading');
@@ -250,9 +257,8 @@
         let currentQuery = '';
         let currentSort = 'default';
 
-        statsEl.textContent = `已收录 ${rawList.length} 个视频`;
+        statsEl.textContent = `片源目录：./video/ani · 已收录 ${rawList.length} 个视频`;
 
-        // 从清洗后的标题中提取集数用于卡片装饰，例如 "FX 戰士久留美 - 01" -> "EP 01"
         function extractEpisodeBadge(title) {
             const match = title.match(/(?:-\s*|第\s*|EP\s*|E)(\d{1,3}(?:\.\d+)?)\s*(?:集|话|話)?$/i);
             return match ? `EP ${match[1]}` : 'VIDEO';
@@ -262,8 +268,8 @@
             if (rawList.length === 0) {
                 gridEl.innerHTML = `
                     <div class="empty-state">
-                        未检测到本地片源数据。<br>
-                        请先双击网站根目录下的 <strong>更新新番列表.bat</strong> 生成 <code>js/local_ani.js</code> 后刷新本页。
+                        暂未检测到片源数据。<br>
+                        请将视频放入 <code>./video/ani</code> 并双击运行 <strong>更新新番列表.bat</strong> 后刷新本页。
                     </div>`;
                 return;
             }
@@ -280,7 +286,7 @@
                 list = [...list].sort((a, b) => b.title.localeCompare(a.title, 'zh-CN'));
             }
 
-            headingEl.textContent = `本地视频列表（${list.length}）`;
+            headingEl.textContent = `视频列表（${list.length}）`;
 
             if (list.length === 0) {
                 gridEl.innerHTML = `<div class="empty-state">没有找到符合条件的视频~</div>`;
@@ -288,24 +294,26 @@
             }
 
             gridEl.innerHTML = list.map((item, idx) => {
-                const epBadge = extractEpisodeBadge(item.title);
+                const safeTitle = escapeHTML(item.title);
+                const safeExt   = escapeHTML(item.ext);
+                const safeBadge = escapeHTML(extractEpisodeBadge(item.title));
+
                 return `
                     <div class="anime-card" style="cursor: pointer;" data-index="${idx}">
                         <div class="local-cover">
-                            <span class="ext-tag ${item.ext}">${item.ext.toUpperCase()}</span>
-                            <div class="local-cover-ep">${epBadge}</div>
+                            <span class="ext-tag ${safeExt}">${safeExt.toUpperCase()}</span>
+                            <div class="local-cover-ep">${safeBadge}</div>
                             <div class="local-cover-sub">${item.ext === 'mp4' ? '点击直接播放' : '点击打开视频'}</div>
                             <div class="play-overlay"><div class="play-icon">▶</div></div>
                         </div>
                         <div class="card-body">
-                            <div class="card-title" title="${item.title}">${item.title}</div>
-                            <div class="card-meta">本地文件 · ${item.ext.toUpperCase()}</div>
+                            <div class="card-title" title="${safeTitle}">${safeTitle}</div>
+                            <div class="card-meta">格式：${safeExt.toUpperCase()}</div>
                         </div>
                     </div>
                 `;
             }).join('');
 
-            // 绑定卡片点击播放事件
             gridEl.querySelectorAll('.anime-card').forEach(card => {
                 card.addEventListener('click', () => {
                     const item = list[Number(card.dataset.index)];
@@ -314,28 +322,30 @@
             });
         }
 
-        // 弹窗播放逻辑
         const modal = document.getElementById('playerModal');
         const modalTitle = document.getElementById('modalTitle');
         const modalBody = document.getElementById('modalBody');
         const openDirectLink = document.getElementById('openDirectLink');
 
         function openPlayerModal(item) {
+            const safeSrc = escapeHTML(item.src);
+            const safeExt = escapeHTML(item.ext);
+
             modalTitle.textContent = item.title;
             openDirectLink.href = item.src;
 
             if (item.ext === 'mp4' || item.ext === 'webm') {
                 modalBody.innerHTML = `
                     <div class="video-box" style="border-radius: 0;">
-                        <video src="${item.src}" controls autoplay style="width:100%;height:100%;"></video>
+                        <video src="${safeSrc}" controls autoplay style="width:100%;height:100%;"></video>
                     </div>
                 `;
             } else {
                 modalBody.innerHTML = `
                     <div class="mkv-tip">
-                        <h3>当前视频为 ${item.ext.toUpperCase()} 封装格式</h3>
-                        <p>浏览器原生播放器通常不支持 MKV 内封的 ASS 特效字幕或 HEVC 编码，建议直接打开原文件观看。</p>
-                        <a href="${item.src}" target="_blank" class="btn btn-primary">立即打开视频文件</a>
+                        <h3>当前视频为 ${safeExt.toUpperCase()} 封装格式</h3>
+                        <p>浏览器原生播放器通常不支持 MKV 内封的 ASS 特效字幕或 HEVC 编码，建议直接打开或下载原文件观看。</p>
+                        <a href="${safeSrc}" target="_blank" rel="noopener noreferrer" class="btn btn-primary">立即打开视频文件</a>
                     </div>
                 `;
             }
@@ -344,7 +354,7 @@
 
         function closePlayerModal() {
             modal.classList.remove('open');
-            modalBody.innerHTML = ''; // 停止视频播放与音频残留
+            modalBody.innerHTML = '';
         }
 
         document.getElementById('closeModalBtn').addEventListener('click', closePlayerModal);
@@ -355,7 +365,6 @@
             if (e.key === 'Escape' && modal.classList.contains('open')) closePlayerModal();
         });
 
-        // 筛选、排序与搜索事件
         document.getElementById('extFilterGroup').addEventListener('click', (e) => {
             if (!e.target.classList.contains('filter-tab')) return;
             document.querySelectorAll('#extFilterGroup .filter-tab').forEach(b => b.classList.remove('active'));

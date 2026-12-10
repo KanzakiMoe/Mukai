@@ -7,9 +7,9 @@
     --text-main: #18191c;
     --text-sub: #61666d;
     --border-color: rgba(0, 0, 0, 0.08);
-    --accent: #fb7299;        /* 二次元樱花粉 */
+    --accent: #fb7299;
     --accent-hover: #ff85a7;
-    --accent-blue: #00aeec;   /* 晴空蓝 */
+    --accent-blue: #00aeec;
     --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.05);
     --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.12);
     --radius-md: 12px;
@@ -263,17 +263,11 @@ ul {
     background: linear-gradient(180deg, var(--accent), var(--accent-blue));
 }
 
-/* 星期筛选标签栏 (ani.html) */
+/* 筛选标签 */
 .filter-tabs {
     display: flex;
     flex-wrap: wrap;
     gap: 8px;
-    margin-bottom: 24px;
-    padding: 12px;
-    background: var(--bg-card);
-    border-radius: var(--radius-md);
-    box-shadow: var(--shadow-sm);
-    border: 1px solid var(--border-color);
 }
 
 .filter-tab {
@@ -342,7 +336,6 @@ ul {
     transform: scale(1.07);
 }
 
-/* 悬停播放图标 */
 .play-overlay {
     position: absolute;
     inset: 0;
@@ -376,7 +369,6 @@ ul {
     transform: scale(1);
 }
 
-/* 右下角状态角标 */
 .card-badge {
     position: absolute;
     right: 10px;
