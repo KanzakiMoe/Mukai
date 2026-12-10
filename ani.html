@@ -4,11 +4,161 @@
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>隐藏新番 - 无戒汉化组官方小站</title>
+    <title>本地新番片库 - 无戒汉化组官方小站</title>
     <link rel="icon" href="./favicon.ico">
     <link rel="stylesheet" href="./css/style.css">
+    <style>
+        /* 本地片源卡片视觉封面（无外链封面图时的渐变卡片样式） */
+        .local-cover {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            background: linear-gradient(135deg, #232533 0%, #3a2d46 55%, #5c2b43 100%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            overflow: hidden;
+        }
+        [data-theme="light"] .local-cover {
+            background: linear-gradient(135deg, #2b2d42 0%, #4a3556 55%, #8d3b5e 100%);
+        }
+        .local-cover-ep {
+            font-size: 32px;
+            font-weight: 800;
+            color: rgba(255, 255, 255, 0.92);
+            letter-spacing: 1px;
+            text-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+        }
+        .local-cover-sub {
+            font-size: 12px;
+            color: rgba(255, 255, 255, 0.68);
+            margin-top: 4px;
+        }
+        .ext-tag {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            padding: 2px 8px;
+            border-radius: 6px;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            color: #fff;
+            background: rgba(0, 0, 0, 0.55);
+            backdrop-filter: blur(4px);
+        }
+        .ext-tag.mp4 { background: rgba(0, 174, 236, 0.88); }
+        .ext-tag.mkv { background: rgba(251, 114, 153, 0.9); }
+
+        /* 筛选栏右侧统计与排序 */
+        .filter-bar-wrap {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 24px;
+            padding: 12px 16px;
+            background: var(--bg-card);
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--border-color);
+        }
+        .filter-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .sort-select {
+            padding: 6px 12px;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            background: var(--bg-input);
+            color: var(--text-main);
+            font-size: 13px;
+            outline: none;
+            cursor: pointer;
+        }
+
+        /* 弹窗播放器 */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            z-index: 999;
+            background: rgba(0, 0, 0, 0.78);
+            backdrop-filter: blur(6px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        .modal-backdrop.open {
+            display: flex;
+        }
+        .modal-dialog {
+            width: 100%;
+            max-width: 980px;
+            background: var(--bg-card);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+            border: 1px solid var(--border-color);
+        }
+        .modal-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 14px 20px;
+            border-bottom: 1px solid var(--border-color);
+            gap: 12px;
+        }
+        .modal-title {
+            font-size: 16px;
+            font-weight: 700;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+        .modal-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-shrink: 0;
+        }
+        .modal-close {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            border: none;
+            background: var(--bg-input);
+            color: var(--text-main);
+            font-size: 18px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .modal-close:hover {
+            background: var(--accent);
+            color: #fff;
+        }
+        .mkv-tip {
+            padding: 48px 24px;
+            text-align: center;
+            background: #141519;
+            color: #f1f2f3;
+        }
+        .mkv-tip p {
+            color: #9499a0;
+            font-size: 14px;
+            margin: 10px 0 22px;
+        }
+    </style>
 </head>
 <body>
+    <!-- 顶部导航 -->
     <nav class="mukai-nav">
         <ul class="left-entry">
             <li><a href="./index.html" class="entry-title">首页</a></li>
@@ -17,7 +167,7 @@
             <li><a href="./ani.html" class="entry-title active">其他新番</a></li>
         </ul>
         <div class="center-search-container">
-            <input type="search" id="searchInput" class="nav-search-input" placeholder="搜索新番 / 字幕组...">
+            <input type="search" id="searchInput" class="nav-search-input" placeholder="搜索本地新番名称...">
             <div class="nav-search-button">
                 <svg width="16" height="16" viewBox="0 0 17 17" fill="none"><path fill-rule="evenodd" clip-rule="evenodd" d="M16.3451 15.2003C16.6377 15.4915 16.4752 15.772 16.1934 16.0632C16.15 16.1279 16.0958 16.1818 16.0525 16.2249C15.7707 16.473 15.4456 16.624 15.1854 16.3652L11.6848 12.8815C10.4709 13.8198 8.97529 14.3267 7.44714 14.3267C3.62134 14.3267 0.5 11.2314 0.5 7.41337C0.5 3.60616 3.6105 0.5 7.44714 0.5C11.2729 0.5 14.3943 3.59538 14.3943 7.41337C14.3943 8.98802 13.8524 10.5087 12.8661 11.7383L16.3451 15.2003ZM2.13647 7.4026C2.13647 10.3146 4.52083 12.6766 7.43624 12.6766C10.3517 12.6766 12.736 10.3146 12.736 7.4026C12.736 4.49058 10.3517 2.1286 7.43624 2.1286C4.50999 2.1286 2.13647 4.50136 2.13647 7.4026Z" fill="currentColor"></path></svg>
             </div>
@@ -29,6 +179,7 @@
         </ul>
     </nav>
 
+    <!-- Banner -->
     <header class="mukai-banner">
         <img src="./img/header-banner.png" alt="Banner">
         <div class="mask"></div>
@@ -37,182 +188,193 @@
                 <a href="./index.html"><img src="./img/logo.jpeg" alt="无戒汉化组"></a>
             </div>
             <div class="site-info">
-                <h1>新番时间表 & 过往季度推荐</h1>
-                <p>按星期快速检索当季热门新番与高口碑完结番剧</p>
+                <h1>本地新番片库</h1>
+                <p id="bannerStats">片源目录：./video/ani</p>
             </div>
         </div>
     </header>
 
+    <!-- 主体内容 -->
     <main class="main-wrapper">
-        <!-- 分类筛选标签 -->
-        <div class="filter-tabs" id="filterTabs">
-            <button class="filter-tab active" data-cat="all">全部显示</button>
-            <button class="filter-tab" data-cat="past">过往季度推荐</button>
-            <button class="filter-tab" data-cat="mon">星期一</button>
-            <button class="filter-tab" data-cat="tue">星期二</button>
-            <button class="filter-tab" data-cat="wed">星期三</button>
-            <button class="filter-tab" data-cat="thu">星期四</button>
-            <button class="filter-tab" data-cat="fri">星期五</button>
-            <button class="filter-tab" data-cat="sat">星期六</button>
-            <button class="filter-tab" data-cat="sun">星期日</button>
+        <div class="filter-bar-wrap">
+            <div class="filter-group" id="extFilterGroup">
+                <button class="filter-tab active" data-ext="all">全部格式</button>
+                <button class="filter-tab" data-ext="mp4">MP4 (网页直放)</button>
+                <button class="filter-tab" data-ext="mkv">MKV (外挂/内封字幕)</button>
+            </div>
+            <select id="sortSelect" class="sort-select" aria-label="排序方式">
+                <option value="default">排序：最新下载</option>
+                <option value="name_asc">排序：名称 A → Z</option>
+                <option value="name_desc">排序：名称 Z → A</option>
+            </select>
         </div>
 
-        <div id="animeSections"></div>
+        <div class="section-header">
+            <h2 class="section-title" id="listHeading">本地视频列表</h2>
+        </div>
+
+        <div class="recommended-grid" id="localAniGrid"></div>
     </main>
 
+    <!-- 播放弹窗 -->
+    <div class="modal-backdrop" id="playerModal">
+        <div class="modal-dialog">
+            <div class="modal-top">
+                <div class="modal-title" id="modalTitle">正在播放</div>
+                <div class="modal-actions">
+                    <a id="openDirectLink" href="#" target="_blank" class="ctrl-btn">新标签页 / 外部打开</a>
+                    <button id="closeModalBtn" class="modal-close" aria-label="关闭">✕</button>
+                </div>
+            </div>
+            <div id="modalBody"></div>
+        </div>
+    </div>
+
     <footer class="site-footer">
-        © 无戒汉化组官方小站 · 仅供学习交流使用
+        © 无戒汉化组官方小站 · 本地片源索引
     </footer>
 
     <script>
         window.customSearchHandled = true;
-        const ANIME_SECTIONS = [
-            {
-                id: 'past',
-                title: '过往季度推荐',
-                items: [
-                    { title: '葬送的芙莉莲 第一季 [字幕：桜都字幕组]', status: '已完结 共28集', finished: true, href: './specific_anime_html/souzou_no_frieren.html', img: './img/souzou_no_frieren.png' },
-                    { title: "BanG Dream! It's MyGO!!!!! [字幕：喵萌奶茶屋]", status: '已完结 共13集', finished: true, href: './specific_anime_html/MYGO.html', img: './img/mygo.png' },
-                    { title: '从Lv2开始开外挂的前勇者候补过着悠哉异世界生活', status: '已完结 共12集', finished: true, href: './specific_anime_html/lv2.html', img: './img/lv2.png' },
-                    { title: '转生为第七王子，随心所欲的魔法学习之路', status: '已完结 共12集', finished: true, href: './specific_anime_html/7ouji.html', img: './img/7ouji.png' },
-                    { title: '约会大作战 第五季[最终季]', status: '已完结 共12集', finished: true, href: './specific_anime_html/date_a_live.html', img: './img/date_a_live.png' },
-                    { title: 'GIRLS BAND CRY [字幕：喵萌奶茶屋]', status: '已完结 共13集', finished: true, href: './specific_anime_html/girls_band_cry.html', img: './img/GIRLS_BAND_CRY.png' },
-                    { title: 'The New Gate', status: '已完结 共12集', finished: true, href: './specific_anime_html/the_new_gate.html', img: './img/the_new_gate.png' },
-                    { title: '老夫老妻重返青春', status: '已完结 共11集', finished: true, href: './specific_anime_html/jiisan_baasan.html', img: './img/jiisan_baasan.png' },
-                    { title: '无职转生 第二季', status: '已完结 共23集', finished: true, href: './specific_anime_html/mushoku_tensei.html', img: './img/mushoku_tensei.png' }
-                ]
-            },
-            {
-                id: 'mon',
-                title: '星期一推荐',
-                items: [
-                    { title: '异世界悠闲纪行，边养娃边当冒险者', status: '[01:00]更新', href: './specific_anime_html/nonbiri.html', img: './img/nonbiri.png' }
-                ]
-            },
-            {
-                id: 'tue',
-                title: '星期二推荐',
-                items: [
-                    { title: '新人大叔冒险者，被最强小队操到死成无敌', status: '[01:00]更新', href: './specific_anime_html/shinjinojisan.html', img: './img/shinjinojisan.png' }
-                ]
-            },
-            {
-                id: 'wed',
-                title: '星期三推荐',
-                items: [
-                    { title: '魔王军最强的魔术师是人类', status: '[22:00]更新', href: './specific_anime_html/maougun_saikyou_no_majyutsushi.html', img: './img/maougun_saikyou_no_majyutsushi.png' },
-                    { title: '不时用俄语小声说真心话的邻桌艾莉同学', status: '[22:30]更新', href: './specific_anime_html/russian.html', img: './img/russian.png' },
-                    { title: '我推的孩子', status: '[23:00]更新', href: './specific_anime_html/oshinoko.html', img: './img/oshinoko.png' }
-                ]
-            },
-            {
-                id: 'thu',
-                title: '星期四推荐',
-                items: [
-                    { title: '异世界自杀突击队', status: '[15:00]更新', href: './specific_anime_html/isekai_jisatsu.html', img: './img/isekai_jisatsu.png' },
-                    { title: '我要招架一切，反误解的世界最强想成为冒险家', status: '[23:00]更新', href: './specific_anime_html/i_parry_everything.html', img: './img/i_parry_everything.png' }
-                ]
-            },
-            {
-                id: 'fri',
-                title: '星期五推荐',
-                items: [
-                    { title: '模拟后宫体验', status: '[00:00]更新', href: './specific_anime_html/harem.html', img: './img/harem.png' },
-                    { title: '靠废柴技能【状态异常】成为最强的我将蹂躏一切', status: '[00:30]更新', href: './specific_anime_html/joutai_ijou.html', img: './img/joutai_ijou.png' },
-                    { title: '关于我转生变成史莱姆这件事 第三季后半', status: '[23:00]更新', href: './specific_anime_html/slime.html', img: './img/slime.png' },
-                    { title: '2.5次元的诱惑', status: '[21:30]更新', href: './specific_anime_html/2.5.html', img: './img/2.5.png' },
-                    { title: '学姐是男孩', status: '[12:00]更新', href: './specific_anime_html/senpai.html', img: './img/senpai.png' }
-                ]
-            },
-            {
-                id: 'sat',
-                title: '星期六推荐',
-                items: [
-                    { title: 'NieR Automata v1.1a', status: '[00:00]更新', href: './specific_anime_html/nier.html', img: './img/nier.png' },
-                    { title: '地下城中的人', status: '[01:30]更新', href: './specific_anime_html/dungeon.html', img: './img/dungeon.png' },
-                    { title: '这个世界漏洞百出', status: '[01:50]更新', href: './specific_anime_html/bug.html', img: './img/bug.png' },
-                    { title: '为何我的世界被遗忘了', status: '[22:00]更新', href: './specific_anime_html/wasureta.html', img: './img/wasureta.png' },
-                    { title: '从路人角色开始的探索英雄谭', status: '[22:00]更新', href: './specific_anime_html/mob.html', img: './img/mob.png' },
-                    { title: '精灵小姐瘦不了', status: '[23:00]更新', href: './specific_anime_html/seirei.html', img: './img/seirei.png' }
-                ]
-            },
-            {
-                id: 'sun',
-                title: '星期日推荐',
-                items: [
-                    { title: '擅长逃跑的殿下', status: '[00:00]更新', href: './specific_anime_html/nigeru.html', img: './img/nigeru.png' },
-                    { title: 'ATRI -My Dear Moment-', status: '[00:30]更新', href: './specific_anime_html/atri.html', img: './img/atri.png' },
-                    { title: '败北女角太多了', status: '[01:00]更新', href: './specific_anime_html/haiboku.html', img: './img/haiboku.png' },
-                    { title: '我的妻子不具感情', status: '[01:30]更新', href: './specific_anime_html/tsuma.html', img: './img/tsuma.png' },
-                    { title: '小市民系列', status: '[02:00]更新', href: './specific_anime_html/koshimin.html', img: './img/koshimin.png' },
-                    { title: '杖与剑的魔剑谭', status: '[16:30]更新', href: './specific_anime_html/soutoken.html', img: './img/soutoken.png' },
-                    { title: '身为VTuber的我因为忘记关台而成了传说', status: '[22:30]更新', href: './specific_anime_html/vtb.html', img: './img/vtb.png' },
-                    { title: '鹿乃子乃子乃子虎视眈眈', status: '[23:00]更新', href: './specific_anime_html/shikanoko.html', img: './img/shikanoko.png' },
-                    { title: '物语系列 外传/怪物季 [字幕：无戒汉化组]', status: '[18:00]更新', href: './specific_anime_html/monogatari.html', img: './img/monogatari.png' }
-                ]
-            }
-        ];
+    </script>
+    <!-- 引入 scan_ani.ps1 生成的数据文件 -->
+    <script src="./js/local_ani.js"></script>
+    <script src="./js/common.js"></script>
+    <script>
+        const rawList = Array.isArray(window.LOCAL_ANI_LIST) ? window.LOCAL_ANI_LIST : [];
+        const gridEl = document.getElementById('localAniGrid');
+        const headingEl = document.getElementById('listHeading');
+        const statsEl = document.getElementById('bannerStats');
 
-        let currentCat = 'all';
+        let currentExt = 'all';
         let currentQuery = '';
+        let currentSort = 'default';
 
-        function renderSections() {
-            const container = document.getElementById('animeSections');
-            container.innerHTML = '';
-            let totalFound = 0;
+        statsEl.textContent = `已收录 ${rawList.length} 个视频`;
 
-            ANIME_SECTIONS.forEach(sec => {
-                if (currentCat !== 'all' && sec.id !== currentCat) return;
-
-                const filtered = sec.items.filter(item =>
-                    item.title.toLowerCase().includes(currentQuery)
-                );
-                if (filtered.length === 0) return;
-                totalFound += filtered.length;
-
-                const secEl = document.createElement('section');
-                secEl.innerHTML = `
-                    <div class="section-header">
-                        <h2 class="section-title">${sec.title}</h2>
-                    </div>
-                    <div class="recommended-grid">
-                        ${filtered.map(item => `
-                            <a href="${item.href}" class="anime-card">
-                                <div class="card-cover">
-                                    <img src="${item.img}" alt="${item.title}" loading="lazy">
-                                    <div class="play-overlay"><div class="play-icon">▶</div></div>
-                                    <span class="card-badge ${item.finished ? 'finished' : 'ongoing'}">${item.status}</span>
-                                </div>
-                                <div class="card-body">
-                                    <div class="card-title">${item.title}</div>
-                                </div>
-                            </a>
-                        `).join('')}
-                    </div>
-                `;
-                container.appendChild(secEl);
-            });
-
-            if (totalFound === 0) {
-                container.innerHTML = `<div class="empty-state">没有找到符合「${currentQuery}」的番剧~</div>`;
-            }
+        // 从清洗后的标题中提取集数用于卡片装饰，例如 "FX 戰士久留美 - 01" -> "EP 01"
+        function extractEpisodeBadge(title) {
+            const match = title.match(/(?:-\s*|第\s*|EP\s*|E)(\d{1,3}(?:\.\d+)?)\s*(?:集|话|話)?$/i);
+            return match ? `EP ${match[1]}` : 'VIDEO';
         }
 
-        document.getElementById('filterTabs').addEventListener('click', (e) => {
+        function renderList() {
+            if (rawList.length === 0) {
+                gridEl.innerHTML = `
+                    <div class="empty-state">
+                        未检测到本地片源数据。<br>
+                        请先双击网站根目录下的 <strong>更新新番列表.bat</strong> 生成 <code>js/local_ani.js</code> 后刷新本页。
+                    </div>`;
+                return;
+            }
+
+            let list = rawList.filter(item => {
+                const matchExt = currentExt === 'all' || item.ext === currentExt;
+                const matchQuery = item.title.toLowerCase().includes(currentQuery);
+                return matchExt && matchQuery;
+            });
+
+            if (currentSort === 'name_asc') {
+                list = [...list].sort((a, b) => a.title.localeCompare(b.title, 'zh-CN'));
+            } else if (currentSort === 'name_desc') {
+                list = [...list].sort((a, b) => b.title.localeCompare(a.title, 'zh-CN'));
+            }
+
+            headingEl.textContent = `本地视频列表（${list.length}）`;
+
+            if (list.length === 0) {
+                gridEl.innerHTML = `<div class="empty-state">没有找到符合条件的视频~</div>`;
+                return;
+            }
+
+            gridEl.innerHTML = list.map((item, idx) => {
+                const epBadge = extractEpisodeBadge(item.title);
+                return `
+                    <div class="anime-card" style="cursor: pointer;" data-index="${idx}">
+                        <div class="local-cover">
+                            <span class="ext-tag ${item.ext}">${item.ext.toUpperCase()}</span>
+                            <div class="local-cover-ep">${epBadge}</div>
+                            <div class="local-cover-sub">${item.ext === 'mp4' ? '点击直接播放' : '点击打开视频'}</div>
+                            <div class="play-overlay"><div class="play-icon">▶</div></div>
+                        </div>
+                        <div class="card-body">
+                            <div class="card-title" title="${item.title}">${item.title}</div>
+                            <div class="card-meta">本地文件 · ${item.ext.toUpperCase()}</div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            // 绑定卡片点击播放事件
+            gridEl.querySelectorAll('.anime-card').forEach(card => {
+                card.addEventListener('click', () => {
+                    const item = list[Number(card.dataset.index)];
+                    openPlayerModal(item);
+                });
+            });
+        }
+
+        // 弹窗播放逻辑
+        const modal = document.getElementById('playerModal');
+        const modalTitle = document.getElementById('modalTitle');
+        const modalBody = document.getElementById('modalBody');
+        const openDirectLink = document.getElementById('openDirectLink');
+
+        function openPlayerModal(item) {
+            modalTitle.textContent = item.title;
+            openDirectLink.href = item.src;
+
+            if (item.ext === 'mp4' || item.ext === 'webm') {
+                modalBody.innerHTML = `
+                    <div class="video-box" style="border-radius: 0;">
+                        <video src="${item.src}" controls autoplay style="width:100%;height:100%;"></video>
+                    </div>
+                `;
+            } else {
+                modalBody.innerHTML = `
+                    <div class="mkv-tip">
+                        <h3>当前视频为 ${item.ext.toUpperCase()} 封装格式</h3>
+                        <p>浏览器原生播放器通常不支持 MKV 内封的 ASS 特效字幕或 HEVC 编码，建议直接打开原文件观看。</p>
+                        <a href="${item.src}" target="_blank" class="btn btn-primary">立即打开视频文件</a>
+                    </div>
+                `;
+            }
+            modal.classList.add('open');
+        }
+
+        function closePlayerModal() {
+            modal.classList.remove('open');
+            modalBody.innerHTML = ''; // 停止视频播放与音频残留
+        }
+
+        document.getElementById('closeModalBtn').addEventListener('click', closePlayerModal);
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) closePlayerModal();
+        });
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && modal.classList.contains('open')) closePlayerModal();
+        });
+
+        // 筛选、排序与搜索事件
+        document.getElementById('extFilterGroup').addEventListener('click', (e) => {
             if (!e.target.classList.contains('filter-tab')) return;
-            document.querySelectorAll('.filter-tab').forEach(t => t.classList.remove('active'));
+            document.querySelectorAll('#extFilterGroup .filter-tab').forEach(b => b.classList.remove('active'));
             e.target.classList.add('active');
-            currentCat = e.target.dataset.cat;
-            renderSections();
+            currentExt = e.target.dataset.ext;
+            renderList();
+        });
+
+        document.getElementById('sortSelect').addEventListener('change', (e) => {
+            currentSort = e.target.value;
+            renderList();
         });
 
         document.getElementById('searchInput').addEventListener('input', (e) => {
             currentQuery = e.target.value.trim().toLowerCase();
-            renderSections();
+            renderList();
         });
 
-        renderSections();
+        renderList();
     </script>
-    <script src="./js/common.js"></script>
 </body>
 </html>
