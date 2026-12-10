@@ -44,7 +44,6 @@ def main() -> int:
         return 1
 
     print(f"已更新 {MANIFEST.name}: {len(files)} 个文件")
-    print("将 temp/ 中的文件和 temp-files.json 一起上传到网站即可。")
     return 0
 
 
