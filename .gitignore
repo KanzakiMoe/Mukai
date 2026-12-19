@@ -6,3 +6,7 @@ video
 scan_ani.ps1
 更新新番列表.bat
 temp-files.json
+temp/
+Deploy_HMuP.cmd
+update_temp_files.py
+HMuP_Data.html

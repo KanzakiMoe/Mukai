@@ -16,7 +16,12 @@ def main() -> int:
 
     files = []
     for path in sorted(TEMP_DIR.iterdir(), key=lambda item: (item.name.casefold(), item.name)):
-        if path.name.startswith(".") or path.is_symlink() or not path.is_file():
+        if (
+            path.name.startswith(".")
+            or path.name.startswith("~$")
+            or path.is_symlink()
+            or not path.is_file()
+        ):
             continue
 
         try:
@@ -30,7 +35,7 @@ def main() -> int:
                 "name": path.name,
                 "size": metadata.st_size,
                 "modified": int(metadata.st_mtime),
-                "url": f"./temp/{quote(path.name, safe='')}",
+                "url": f"/temp/{quote(path.name, safe='')}",
             }
         )
 

@@ -1,5 +1,85 @@
 window.LOCAL_ANI_LIST = [
     {
+        "title":  "佐佐木與文鳥小嗶 Season 2 - 11",
+        "ext":  "mp4",
+        "src":  "./video/ani/%5BANi%5D%20%E4%BD%90%E4%BD%90%E6%9C%A8%E8%88%87%E6%96%87%E9%B3%A5%E5%B0%8F%E5%97%B6%20Season%202%20-%2011%20%5B1080P%5D%5BBaha%5D%5BWEB-DL%5D%5BAAC%20AVC%5D%5BCHT%5D.mp4"
+    },
+    {
+        "title":  "世界最強的魔女，就此開始 - 11",
+        "ext":  "mp4",
+        "src":  "./video/ani/%5BANi%5D%20%E4%B8%96%E7%95%8C%E6%9C%80%E5%BC%B7%E7%9A%84%E9%AD%94%E5%A5%B3%EF%BC%8C%E5%B0%B1%E6%AD%A4%E9%96%8B%E5%A7%8B%20-%2011%20%5B1080P%5D%5BBaha%5D%5BWEB-DL%5D%5BAAC%20AVC%5D%5BCHT%5D.mp4"
+    },
+    {
+        "title":  "亂世千金倪亞．利斯頓轉生為嬌弱千金的弒神武人華麗無雙錄 - 11",
+        "ext":  "mp4",
+        "src":  "./video/ani/%5BANi%5D%20%E4%BA%82%E4%B8%96%E5%8D%83%E9%87%91%E5%80%AA%E4%BA%9E%EF%BC%8E%E5%88%A9%E6%96%AF%E9%A0%93%E8%BD%89%E7%94%9F%E7%82%BA%E5%AC%8C%E5%BC%B1%E5%8D%83%E9%87%91%E7%9A%84%E5%BC%92%E7%A5%9E%E6%AD%A6%E4%BA%BA%E8%8F%AF%E9%BA%97%E7%84%A1%E9%9B%99%E9%8C%84%20-%2011%20%5B1080P%5D%5BBaha%5D%5BWEB-DL%5D%5BAAC%20AVC%5D%5BCHT%5D.mp4"
+    },
+    {
+        "title":  "Tempal - Item no Chikara - 12",
+        "ext":  "mkv",
+        "src":  "./video/ani/%5BLoliHouse%5D%20Tempal%20-%20Item%20no%20Chikara%20-%2012%20%5BWebRip%201080p%20HEVC-10bit%20AAC%20ASSx2%5D.mkv"
+    },
+    {
+        "title":  "轉生哥布林有問題嗎？ - 11",
+        "ext":  "mp4",
+        "src":  "./video/ani/%5BANi%5D%20%E8%BD%89%E7%94%9F%E5%93%A5%E5%B8%83%E6%9E%97%E6%9C%89%E5%95%8F%E9%A1%8C%E5%97%8E%EF%BC%9F%20-%2011%20%5B1080P%5D%5BBaha%5D%5BWEB-DL%5D%5BAAC%20AVC%5D%5BCHT%5D.mp4"
+    },
+    {
+        "title":  "青之蘆葦 第二季 - 11",
+        "ext":  "mp4",
+        "src":  "./video/ani/%5BANi%5D%20%E9%9D%92%E4%B9%8B%E8%98%86%E8%91%A6%20%E7%AC%AC%E4%BA%8C%E5%AD%A3%20-%2011%20%5B1080P%5D%5BBaha%5D%5BWEB-DL%5D%5BAAC%20AVC%5D%5BCHT%5D.mp4"
+    },
+    {
+        "title":  "和沒有信徒的女神大人一起攻略異世界 - 10",
+        "ext":  "mp4",
+        "src":  "./video/ani/%5BANi%5D%20%E5%92%8C%E6%B2%92%E6%9C%89%E4%BF%A1%E5%BE%92%E7%9A%84%E5%A5%B3%E7%A5%9E%E5%A4%A7%E4%BA%BA%E4%B8%80%E8%B5%B7%E6%94%BB%E7%95%A5%E7%95%B0%E4%B8%96%E7%95%8C%20-%2010%20%5B1080P%5D%5BBaha%5D%5BWEB-DL%5D%5BAAC%20AVC%5D%5BCHT%5D.mp4"
+    },
+    {
+        "title":  "一覺醒來就有了最強裝備跟太空船 決定以自家獨棟建築為目標當傭兵自由過活 - 11",
+        "ext":  "mp4",
+        "src":  "./video/ani/%5BANi%5D%20%E4%B8%80%E8%A6%BA%E9%86%92%E4%BE%86%E5%B0%B1%E6%9C%89%E4%BA%86%E6%9C%80%E5%BC%B7%E8%A3%9D%E5%82%99%E8%B7%9F%E5%A4%AA%E7%A9%BA%E8%88%B9%20%E6%B1%BA%E5%AE%9A%E4%BB%A5%E8%87%AA%E5%AE%B6%E7%8D%A8%E6%A3%9F%E5%BB%BA%E7%AF%89%E7%82%BA%E7%9B%AE%E6%A8%99%E7%95%B6%E5%82%AD%E5%85%B5%E8%87%AA%E7%94%B1%E9%81%8E%E6%B4%BB%20-%2011%20%5B1080P%5D%5BBaha%5D%5BWEB-DL%5D%5BAAC%20AVC%5D%5BCHT%5D.mp4"
+    },
+    {
+        "title":  "魔法★探險家 - 12",
+        "ext":  "mp4",
+        "src":  "./video/ani/%5BANi%5D%20%E9%AD%94%E6%B3%95%E2%98%85%E6%8E%A2%E9%9A%AA%E5%AE%B6%20-%2012%20%5B1080P%5D%5BBaha%5D%5BWEB-DL%5D%5BAAC%20AVC%5D%5BCHT%5D.mp4"
+    },
+    {
+        "title":  "至高之力 - 11",
+        "ext":  "mp4",
+        "src":  "./video/ani/%5BANi%5D%20%E8%87%B3%E9%AB%98%E4%B9%8B%E5%8A%9B%20-%2011%20%5B1080P%5D%5BBaha%5D%5BWEB-DL%5D%5BAAC%20AVC%5D%5BCHT%5D.mp4"
+    },
+    {
+        "title":  "學生會也有洞！ - 10",
+        "ext":  "mp4",
+        "src":  "./video/ani/%5BANi%5D%20%E5%AD%B8%E7%94%9F%E6%9C%83%E4%B9%9F%E6%9C%89%E6%B4%9E%EF%BC%81%20-%2010%20%5B1080P%5D%5BBaha%5D%5BWEB-DL%5D%5BAAC%20AVC%5D%5BCHT%5D.mp4"
+    },
+    {
+        "title":  "",
+        "ext":  "mp4",
+        "src":  "./video/ani/%5BBeanSub%5D%5BKusuriya%20no%20Hitorigoto%20S3%5D%5B11_59%5D%5BCHS%5D%5B1080P%5D%5Bx264_AAC%5D.mp4"
+    },
+    {
+        "title":  "野生的大魔王出現了！ - 24",
+        "ext":  "mp4",
+        "src":  "./video/ani/%5BANi%5D%20%E9%87%8E%E7%94%9F%E7%9A%84%E5%A4%A7%E9%AD%94%E7%8E%8B%E5%87%BA%E7%8F%BE%E4%BA%86%EF%BC%81%20-%2024%20%5B1080P%5D%5BBaha%5D%5BWEB-DL%5D%5BAAC%20AVC%5D%5BCHT%5D.mp4"
+    },
+    {
+        "title":  "轉生後的大聖女，極力隱瞞聖女的身分 - 12",
+        "ext":  "mp4",
+        "src":  "./video/ani/%5BANi%5D%20%E8%BD%89%E7%94%9F%E5%BE%8C%E7%9A%84%E5%A4%A7%E8%81%96%E5%A5%B3%EF%BC%8C%E6%A5%B5%E5%8A%9B%E9%9A%B1%E7%9E%9E%E8%81%96%E5%A5%B3%E7%9A%84%E8%BA%AB%E5%88%86%20-%2012%20%5B1080P%5D%5BBaha%5D%5BWEB-DL%5D%5BAAC%20AVC%5D%5BCHT%5D.mp4"
+    },
+    {
+        "title":  "遭到流放的轉生重騎士憑藉遊戲知識大開無雙 - 24",
+        "ext":  "mp4",
+        "src":  "./video/ani/%5BANi%5D%20%E9%81%AD%E5%88%B0%E6%B5%81%E6%94%BE%E7%9A%84%E8%BD%89%E7%94%9F%E9%87%8D%E9%A8%8E%E5%A3%AB%E6%86%91%E8%97%89%E9%81%8A%E6%88%B2%E7%9F%A5%E8%AD%98%E5%A4%A7%E9%96%8B%E7%84%A1%E9%9B%99%20-%2024%20%5B1080P%5D%5BBaha%5D%5BWEB-DL%5D%5BAAC%20AVC%5D%5BCHT%5D.mp4"
+    },
+    {
+        "title":  "FX 戰士久留美 - 11",
+        "ext":  "mp4",
+        "src":  "./video/ani/%5BANi%5D%20FX%20%E6%88%B0%E5%A3%AB%E4%B9%85%E7%95%99%E7%BE%8E%20-%2011%20%5B1080P%5D%5BBaha%5D%5BWEB-DL%5D%5BAAC%20AVC%5D%5BCHT%5D.mp4"
+    },
+    {
         "title":  "Tempal - Item no Chikara - 11",
         "ext":  "mkv",
         "src":  "./video/ani/%5BLoliHouse%5D%20Tempal%20-%20Item%20no%20Chikara%20-%2011%20%5BWebRip%201080p%20HEVC-10bit%20AAC%20ASSx2%5D.mkv"
